@@ -1,0 +1,23 @@
+<html>
+    <head>
+        <title>ripasso</title>
+    </head>
+    <body>
+        <script>
+           
+            function aggiornaPunti(puntiBase, ...nuoviPunti){
+                for(let i = 0; i < nuoviPunti.length; i++){
+                    puntiBase += nuoviPunti[i];
+                }
+                return puntiBase;
+            }
+
+            const giocatori = [{ nome: "gianni", puntiBase: 12, prestazioni: [2, 5, 3, 2] },{ nome: "paolo", puntiBase: 7, prestazioni: [1, 2, 3, 1] },{ nome: "sara", puntiBase: 9, prestazioni: [2, 2, 3, 2] }];
+
+            giocatori.forEach(giocatore => {const punteggioTotale = aggiornaPunti(giocatore.puntiBase, ...giocatore.prestazioni);
+            console.log(`Giocatore: ${giocatore.nome} - Punteggio Totale: ${punteggioTotale}`);
+            });
+            
+        </script>
+    </body>
+</html>
